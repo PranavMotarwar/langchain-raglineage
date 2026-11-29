@@ -26,13 +26,12 @@ in fixtures or configuration. The fake model examples are functional tests, not
 LLM quality evaluation. See validation.md for actual executed results.
 
 CI is configured for Python 3.11–3.14 and a minimum-SDK job. A separate wheel smoke
-test installs outside the checkout. Until this repository is created remotely,
-these workflows have not run on GitHub; local runs are recorded separately.
+test installs outside the checkout. All five initial GitHub CI jobs passed; evidence is recorded in validation.md.
 
 ## Release preparation (maintainer approval required)
 
-1. Review this package and approve the dedicated repository name/location. The
-   proposed name is `PranavMotarwar/langchain-raglineage`; it is not yet created.
+1. Repository creation is approved and complete:
+   `https://github.com/PranavMotarwar/langchain-raglineage`.
 2. Configure that repository's `pypi` environment with required reviewers. A YAML
    environment name alone does not enforce approval; configure reviewers in GitHub.
 3. Recheck name availability with PyPI. An earlier HTTP 404 is not a reservation.
@@ -46,8 +45,8 @@ these workflows have not run on GitHub; local runs are recorded separately.
 7. Install from public PyPI in a fresh environment, execute quickstart, and then
    approve the prepared LangChain integration listing issue.
 
-This work does not publish to PyPI, create remote repositories, open external
-issues/PRs or modify the existing raglineage release workflow.
+Publication is pending PyPI authorization. No external listing issue/PR has been
+submitted, and the existing raglineage release workflow remains unchanged.
 
 ## Maintainer boundaries
 

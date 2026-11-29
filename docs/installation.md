@@ -36,5 +36,5 @@ never ingests automatically. A missing index raises DatasetNotBuiltError.
 Use `RagLineage(source=...)` to reload a previously built index; its stored
 embedding/store choices are respected by the engine.
 
-The CI matrix targets Python 3.11–3.14; local executed versions are recorded in
-validation.md. A configured matrix is not evidence that remote jobs have run.
+The CI matrix has passed on Python 3.11–3.14. Exact local and remote results
+are recorded in validation.md.

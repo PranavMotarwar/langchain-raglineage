@@ -18,9 +18,9 @@ a docs listing PR. Do not submit a manual listing PR or hosted guide by default.
 - Component type: **retrievers**
 - PyPI package name: **langchain-raglineage**
 - npm package name: leave blank
-- Docs URL (proposed; verify after repository creation):
+- Docs URL:
   `https://github.com/PranavMotarwar/langchain-raglineage/blob/main/README.md`
-- Source repository (proposed, not yet created): `PranavMotarwar/langchain-raglineage`
+- Source repository: `PranavMotarwar/langchain-raglineage`
 - Short provider description:
   **Retriever for RAGLineage with source references, stored content hashes, dataset versions, transformation history, and opt-in LangSmith tracing.**
 - Capability flags: leave blank; the current form primarily defines chat/vector-store flags.
@@ -80,7 +80,7 @@ checks require no remote services. Live LangSmith delivery remains untested.
 - Existing engine: https://github.com/PranavMotarwar/raglineage
 - Core package: https://pypi.org/project/raglineage/
 - Integration PyPI URL after publication: https://pypi.org/project/langchain-raglineage/
-- Repository/docs URLs above are proposed destinations; confirm before submitting.
+- Repository/docs URLs above are public; PyPI publication is still pending.
 
 ## Proposed documentation change
 
@@ -89,6 +89,5 @@ provider card describing preserved provenance. The official automation owns the
 actual YAML/download table/provider-card edits. No hosted guide eligibility is
 claimed (>=50K monthly downloads or featured status would be required).
 
-Before submission: approve/create the public repository, confirm maintainer
-contact, publish an approved release, verify all links and installation, and
-replace the local validation reference with a public permalink/CI URL.
+Before submission: publish the approved release and verify public installation.
+CI evidence: https://github.com/PranavMotarwar/langchain-raglineage/actions/runs/46246039600

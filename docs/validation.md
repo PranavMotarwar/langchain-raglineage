@@ -1,7 +1,7 @@
 # Executed validation
 
 Validation date: 2026-11-29. This report distinguishes local evidence from planned
-remote checks. No public package or external listing was submitted.
+remote checks. The public repository is created; PyPI publication and external listing are pending.
 
 ## Tests and static checks
 
@@ -56,15 +56,17 @@ methodology and measurements. All 20 query result ID/order comparisons matched;
 all seven required metadata keys and their provenance values were preserved.
 The adapter adds measured latency overhead; no performance improvement is claimed.
 
-## Not executed / release prerequisites
+## Remote CI and remaining release prerequisites
 
-- GitHub Actions: configured, not run (no remote integration repository created).
-- Python 3.13/3.14: included in CI configuration, not locally executed.
+- GitHub Actions: all five jobs passed on Python 3.11–3.14 plus minimum SDKs.
+  Evidence: https://github.com/PranavMotarwar/langchain-raglineage/actions/runs/46246039600
+- Python 3.13/3.14: passed on Linux in GitHub Actions; not locally executed.
 - Live LangSmith delivery and live model inference: intentionally not run.
 - Historical retrieval: unsupported by the engine; explicit rejection tested.
 - PyPI availability: HTTP 404 at assessment time; recheck before publishing.
-- Public repository/docs links and maintainer listing: require approval and public
-  destinations before the draft can be submitted.
+- Repository: https://github.com/PranavMotarwar/langchain-raglineage
+- PyPI Trusted Publishing setup and publication remain pending. The listing
+  issue must wait until the published package is verified.
 
 These are explicit boundaries, not passing test claims. Core source files were
 not modified; existing user draft/test_local files were left untouched.
