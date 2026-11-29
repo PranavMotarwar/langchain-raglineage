@@ -1,0 +1,51 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "langchain-raglineage"
+version = "0.1.0"
+description = "LangChain retriever for RAGLineage with preserved provenance and opt-in LangSmith tracing"
+readme = "README.md"
+requires-python = ">=3.11,<4"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{name = "Pranav Motarwar"}]
+dependencies = ["raglineage>=0.2.12,<0.3", "langchain-core>=1.8.5,<2", "pydantic>=2.7,<3"]
+
+[project.urls]
+Homepage = "https://github.com/PranavMotarwar/langchain-raglineage"
+Repository = "https://github.com/PranavMotarwar/langchain-raglineage"
+Documentation = "https://github.com/PranavMotarwar/langchain-raglineage/blob/main/README.md"
+Issues = "https://github.com/PranavMotarwar/langchain-raglineage/issues"
+
+[project.optional-dependencies]
+langsmith = ["langsmith>=0.16.2,<0.17"]
+langgraph = ["langgraph>=1.2.24,<2"]
+test = ["pytest>=8,<10", "pytest-asyncio>=1,<2", "pytest-cov>=6,<8", "pytest-socket>=0.7,<1", "langchain-tests==1.2.0", "langgraph>=1.2.24,<2", "langsmith>=0.16.2,<0.17", "pypdf>=6.1.1,<8"]
+dev = ["ruff>=0.17,<0.18", "mypy>=1.15,<3", "build>=1.2,<2", "twine>=6,<8"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["langchain_raglineage"]
+
+[tool.hatch.build.targets.sdist]
+include = ["/langchain_raglineage", "/tests", "/examples", "/docs", "/benchmarks", "/README.md", "/LICENSE", "/CHANGELOG.md", "/pyproject.toml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+addopts = "--disable-socket --allow-unix-socket --cov=langchain_raglineage --cov-report=term-missing"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+files = ["langchain_raglineage"]
+[[tool.mypy.overrides]]
+module = ["raglineage.*"]
+follow_untyped_imports = true
