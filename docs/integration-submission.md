@@ -1,7 +1,8 @@
-# Draft LangChain integration listing issue
+# LangChain integration listing submission
 
-**Local draft only. Do not submit until the maintainer approves and the package
-is published.** This follows the current official Integration listing form:
+**Submitted:** https://github.com/langchain-ai/docs/issues/8192. Awaiting LangChain
+maintainer review; this is not an accepted listing or endorsement.
+This follows the current official Integration listing form:
 https://github.com/langchain-ai/docs/blob/main/.github/ISSUE_TEMPLATE/06-integration-submission.yml
 
 The current process uses an issue, then maintainer-triggered automation to create
@@ -24,7 +25,7 @@ a docs listing PR. Do not submit a manual listing PR or hosted guide by default.
 - Short provider description:
   **Retriever for RAGLineage with source references, stored content hashes, dataset versions, transformation history, and opt-in LangSmith tracing.**
 - Capability flags: leave blank; the current form primarily defines chat/vector-store flags.
-- Confirmation that package is already published: **NOT YET — do not check or submit.**
+- Confirmation that package is already published: **Verified, version 0.1.0.**
 
 ## Technical differentiation
 
@@ -43,14 +44,14 @@ Historical search is not supported by the current engine. The adapter rejects
 inactive versions explicitly. Staleness follows the engine's version heuristic,
 not live file verification. No deterministic generated-answer promise.
 
-## Installation after approved publication
+## Installation
 
 ```bash
 pip install langchain-raglineage
 pip install 'langchain-raglineage[langsmith,langgraph]'
 ```
 
-Until then: `pip install .` from this standalone checkout. Python >=3.11.
+For local development: `pip install .` from this standalone checkout. Python >=3.11.
 
 ## Usage
 
@@ -79,8 +80,8 @@ checks require no remote services. Live LangSmith delivery remains untested.
 - Maintainer: Pranav Motarwar, GitHub `PranavMotarwar`.
 - Existing engine: https://github.com/PranavMotarwar/raglineage
 - Core package: https://pypi.org/project/raglineage/
-- Integration PyPI URL after publication: https://pypi.org/project/langchain-raglineage/
-- Repository/docs URLs above are public; PyPI publication is still pending.
+- Integration PyPI URL: https://pypi.org/project/langchain-raglineage/
+- Repository/docs and the PyPI package are public.
 
 ## Proposed documentation change
 
@@ -89,5 +90,5 @@ provider card describing preserved provenance. The official automation owns the
 actual YAML/download table/provider-card edits. No hosted guide eligibility is
 claimed (>=50K monthly downloads or featured status would be required).
 
-Before submission: publish the approved release and verify public installation.
+The approved release was published and public installation verified before submission.
 CI evidence: https://github.com/PranavMotarwar/langchain-raglineage/actions/runs/46246039600

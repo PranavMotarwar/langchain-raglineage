@@ -5,21 +5,20 @@ lineage IDs, stored content hashes, dataset versions, transform chains and score
 Works with Runnable pipelines and LangGraph. LangSmith instrumentation is explicit
 and off by default. Apache-2.0; independently maintained, not a LangChain endorsement.
 
-**Status:** release candidate 0.1.0; not published yet. Python 3.11+.
+**Status:** [0.1.0 is available on PyPI](https://pypi.org/project/langchain-raglineage/0.1.0/). Python 3.11+.
 
-## Install from this checkout
+## Install
 
 ```bash
-python -m pip install .
+python -m pip install langchain-raglineage
 # Optional instrumentation and graph examples:
-python -m pip install '.[langsmith,langgraph]'
+python -m pip install 'langchain-raglineage[langsmith,langgraph]'
 ```
 
-After maintainer-approved publication, the corresponding commands will be:
+For development, install from this checkout:
 
 ```bash
-pip install langchain-raglineage
-pip install 'langchain-raglineage[langsmith,langgraph]'
+python -m pip install -e '.[test,dev,langsmith,langgraph]'
 ```
 
 ## Quickstart

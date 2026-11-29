@@ -1,7 +1,8 @@
 # Executed validation
 
 Validation date: 2026-11-29. This report distinguishes local evidence from planned
-remote checks. The public repository is created; PyPI publication and external listing are pending.
+remote checks. Version 0.1.0 is published on PyPI; the external listing request
+is submitted and awaits LangChain maintainer review.
 
 ## Tests and static checks
 
@@ -63,10 +64,18 @@ The adapter adds measured latency overhead; no performance improvement is claime
 - Python 3.13/3.14: passed on Linux in GitHub Actions; not locally executed.
 - Live LangSmith delivery and live model inference: intentionally not run.
 - Historical retrieval: unsupported by the engine; explicit rejection tested.
-- PyPI availability: HTTP 404 at assessment time; recheck before publishing.
+- PyPI: https://pypi.org/project/langchain-raglineage/0.1.0/
 - Repository: https://github.com/PranavMotarwar/langchain-raglineage
-- PyPI Trusted Publishing setup and publication remain pending. The listing
-  issue must wait until the published package is verified.
+- Trusted Publishing release succeeded after maintainer approval:
+  https://github.com/PranavMotarwar/langchain-raglineage/actions/runs/46304000316
+- A fresh Python 3.12 environment installed `langchain-raglineage==0.1.0` directly
+  from public PyPI. `pip check` passed, as did sync/async retrieval, equality with
+  stored engine content/hashes, seven provenance fields and JSON serialization.
+  The resolved LangSmith SDK was 0.16.3. A first smoke assertion assumed unchanged
+  input punctuation; the core chunker adds a period. The corrected assertion
+  verifies exact equality with the stored engine content. No package changes
+  were needed.
+- Listing request: https://github.com/langchain-ai/docs/issues/8192 (pending review).
 
 These are explicit boundaries, not passing test claims. Core source files were
 not modified; existing user draft/test_local files were left untouched.

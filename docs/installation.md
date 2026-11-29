@@ -1,8 +1,8 @@
 # Installation and compatibility
 
-This independently versioned package is prepared for a dedicated maintainer-owned
-repository. Until publication, install the local checkout with `pip install .`.
-Do not mistake the future PyPI installation examples for an already available release.
+This independently versioned package is available on
+[PyPI](https://pypi.org/project/langchain-raglineage/), with source and examples in
+the [maintainer-owned repository](https://github.com/PranavMotarwar/langchain-raglineage).
 
 | Dependency | Constraint | Role |
 |---|---|---|
@@ -22,7 +22,7 @@ No full `langchain` package is needed: the supported core interfaces are enough.
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-python -m pip install '.[langsmith,langgraph]'
+python -m pip install 'langchain-raglineage[langsmith,langgraph]'
 ```
 
 Optional PDF support belongs to the core engine:

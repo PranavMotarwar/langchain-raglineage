@@ -34,19 +34,24 @@ test installs outside the checkout. All five initial GitHub CI jobs passed; evid
    `https://github.com/PranavMotarwar/langchain-raglineage`.
 2. Configure that repository's `pypi` environment with required reviewers. A YAML
    environment name alone does not enforce approval; configure reviewers in GitHub.
-3. Recheck name availability with PyPI. An earlier HTTP 404 is not a reservation.
+3. For a new package, recheck name availability with PyPI; HTTP 404 is not a reservation.
 4. Approve publication. Configure PyPI Trusted Publishing for this repository,
    workflow `release.yml`, environment `pypi`. No stored API token is needed.
 5. Verify version in pyproject.toml and langchain_raglineage/__init__.py, update
    CHANGELOG, run checks and inspect wheel/sdist. Commit/tag the reviewed release.
-6. Manually dispatch `Approved PyPI release` with the existing tag (e.g. v0.1.0).
+6. Manually dispatch `Approved PyPI release` from the existing tag, supplying the
+   same tag as input: `gh workflow run release.yml --ref v0.1.0 -f tag=v0.1.0`.
    It checks tag/version consistency, runs tests/lint/type/build checks and publishes
    only after the protected environment's approval.
 7. Install from public PyPI in a fresh environment, execute quickstart, and then
    approve the prepared LangChain integration listing issue.
 
-Publication is pending PyPI authorization. No external listing issue/PR has been
-submitted, and the existing raglineage release workflow remains unchanged.
+Version 0.1.0 was published through Trusted Publishing after maintainer approval.
+The `pypi` environment requires PranavMotarwar's review, allows self-review, and
+permits only `v*` tags. Public installation and retrieval were verified.
+The [LangChain listing request](https://github.com/langchain-ai/docs/issues/8192)
+is submitted and awaits maintainer review. The existing raglineage release
+workflow remains unchanged.
 
 ## Maintainer boundaries
 
